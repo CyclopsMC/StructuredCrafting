@@ -1,6 +1,6 @@
 package org.cyclops.structuredcrafting.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.cyclopscore.config.ModConfigLocation;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
@@ -15,25 +15,25 @@ public class BlockStructuredCrafterConfig<M extends IModBase> extends BlockConfi
     /**
      * If crafting inputs can be taken from the world.
      */
-    @ConfigurablePropertyCommon(category = "general", comment = "If crafting inputs can be taken from the world.", configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "general", comment = "If crafting inputs can be taken from the world.", configLocation = ModConfigLocation.SYNCED)
     public static boolean canTakeInputsFromWorld = true;
 
     /**
      * If crafting inputs can be taken from inventories.
      */
-    @ConfigurablePropertyCommon(category = "general", comment = "If crafting inputs can be taken from inventories.", configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "general", comment = "If crafting inputs can be taken from inventories.", configLocation = ModConfigLocation.SYNCED)
     public static boolean canTakeInputsFromInventory = true;
 
     /**
      * If crafting outputs can placed into the world.
      */
-    @ConfigurablePropertyCommon(category = "general", comment = "If crafting outputs can placed into the world.", configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "general", comment = "If crafting outputs can placed into the world.", configLocation = ModConfigLocation.SYNCED)
     public static boolean canPlaceOutputsIntoWorld = true;
 
     /**
      * If crafting outputs can placed into inventories.
      */
-    @ConfigurablePropertyCommon(category = "general", comment = "If crafting outputs can placed into inventories.", configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "general", comment = "If crafting outputs can placed into inventories.", configLocation = ModConfigLocation.SYNCED)
     public static boolean canPlaceOutputsIntoInventory = true;
 
     /**
@@ -44,7 +44,7 @@ public class BlockStructuredCrafterConfig<M extends IModBase> extends BlockConfi
                 mod,
                 "structured_crafter",
                 (eConfig, properties) -> new BlockStructuredCrafter(properties
-                        .sound(SoundType.WOOD)
+                        .sound(BlockSoundSets.WOOD)
                         .strength(2.0f)),
                 BlockConfigCommon.getDefaultItemConstructor(mod)
         );
